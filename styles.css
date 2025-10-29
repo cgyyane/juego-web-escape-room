@@ -1,0 +1,611 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0000 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Pantallas */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header clasificado */
+.classified-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.stamp {
+  display: inline-block;
+  border: 3px solid #8b0000;
+  color: #8b0000;
+  padding: 0.5rem 2rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 0.3rem;
+  transform: rotate(-5deg);
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+h1,
+h2 {
+  color: #ff4444;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+  letter-spacing: 0.2rem;
+  margin: 1rem 0;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+/* Efecto glitch */
+.glitch {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 2s infinite;
+  color: #ff0000;
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 2s infinite;
+  color: #00ff00;
+  z-index: -2;
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-1 {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+  20% {
+    clip-path: inset(20% 0 30% 0);
+  }
+  40% {
+    clip-path: inset(60% 0 10% 0);
+  }
+}
+
+@keyframes glitch-2 {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+  30% {
+    clip-path: inset(10% 0 60% 0);
+  }
+  60% {
+    clip-path: inset(40% 0 20% 0);
+  }
+}
+
+.glitch-red {
+  color: #ff0000;
+  animation: glitch-red 1s infinite;
+}
+
+@keyframes glitch-red {
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(255, 0, 0, 1);
+  }
+}
+
+/* Contenedores */
+.story-container,
+.cipher-container,
+.victory-content,
+.defeat-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(20, 0, 0, 0.8);
+  border: 2px solid #8b0000;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+}
+
+.story-text {
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  text-align: justify;
+}
+
+/* Botones */
+.btn-primary {
+  background: linear-gradient(135deg, #8b0000 0%, #ff4444 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+  font-family: "Courier New", monospace;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 68, 68, 0.6);
+  background: linear-gradient(135deg, #a00000 0%, #ff5555 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Tabla de cifrado */
+.cipher-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+}
+
+.cipher-pair {
+  text-align: center;
+  padding: 0.5rem;
+  background: rgba(139, 0, 0, 0.3);
+  border: 1px solid #8b0000;
+  border-radius: 5px;
+}
+
+.cipher-original {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff4444;
+  margin-bottom: 0.3rem;
+}
+
+.cipher-replacement {
+  display: block;
+  font-size: 1rem;
+  color: #ffaaaa;
+}
+
+.cipher-instruction,
+.cipher-warning {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.cipher-warning {
+  color: #ff4444;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.cipher-instructions {
+  background: rgba(40, 20, 20, 0.9);
+  border: 2px solid #ff4444;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+.cipher-instructions h3 {
+  color: #ff4444;
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.instruction-box {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #8b0000;
+  border-radius: 5px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.instruction-box p {
+  margin: 0.8rem 0;
+  line-height: 1.6;
+}
+
+.instruction-box strong {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.instruction-box ol {
+  margin-left: 2rem;
+  margin-top: 1rem;
+}
+
+.instruction-box ol li {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.example-box {
+  background: rgba(139, 0, 0, 0.2);
+  border: 2px dashed #8b0000;
+  border-radius: 5px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.example-box p {
+  margin: 0.5rem 0;
+  line-height: 1.8;
+}
+
+.cipher-text-inline {
+  background: rgba(255, 68, 68, 0.2);
+  color: #ff4444;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-weight: bold;
+  letter-spacing: 0.2rem;
+  font-family: "Courier New", monospace;
+}
+
+.success-text {
+  color: #00ff00;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+/* Barra de progreso */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b0000 0%, #ff4444 100%);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* Timer */
+.timer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(139, 0, 0, 0.9);
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 10px;
+  border: 2px solid #ff4444;
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+  z-index: 1000;
+}
+
+.timer.warning {
+  animation: timer-warning 1s infinite;
+}
+
+@keyframes timer-warning {
+  0%,
+  100% {
+    background: rgba(139, 0, 0, 0.9);
+  }
+  50% {
+    background: rgba(255, 0, 0, 0.9);
+  }
+}
+
+/* Desafíos */
+.challenge-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 5rem;
+}
+
+.challenge {
+  display: none;
+  animation: slideIn 0.5s ease-out;
+}
+
+.challenge.active {
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.challenge-content {
+  background: rgba(20, 0, 0, 0.8);
+  border: 2px solid #8b0000;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+}
+
+.document {
+  background: rgba(40, 20, 20, 0.9);
+  border: 1px solid #8b0000;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 5px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cipher-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff4444;
+  text-align: center;
+  letter-spacing: 0.5rem;
+  margin: 1rem 0;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.cipher-text.large {
+  font-size: 2.5rem;
+}
+
+.hint {
+  color: #ffaaaa;
+  font-style: italic;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #8b0000;
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  border-radius: 5px;
+  font-family: "Courier New", monospace;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #ff4444;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+  display: none;
+}
+
+.feedback.show {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.feedback.correct {
+  background: rgba(0, 100, 0, 0.3);
+  border: 2px solid #00ff00;
+  color: #00ff00;
+}
+
+.feedback.incorrect {
+  background: rgba(100, 0, 0, 0.3);
+  border: 2px solid #ff0000;
+  color: #ff0000;
+}
+
+/* Desafío 2 - Documento con texto oculto */
+.document-image {
+  background: rgba(200, 180, 160, 0.95);
+  color: #000;
+  padding: 2rem;
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  margin: 1.5rem 0;
+}
+
+.document-content h3 {
+  color: #000;
+  text-shadow: none;
+  margin-bottom: 1rem;
+}
+
+.document-content p {
+  color: #333;
+  margin: 0.5rem 0;
+}
+
+.hidden-text {
+  color: rgba(200, 180, 160, 0.95);
+  user-select: text;
+  margin: 0.5rem 0;
+}
+
+.hidden-text::selection {
+  background: #000;
+  color: #ff4444;
+}
+
+/* Desafío 3 - Secuencia */
+.sequence {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.seq-num {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  background: rgba(139, 0, 0, 0.5);
+  border: 2px solid #e62020;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff4444;
+}
+
+/* Pantalla de victoria/derrota */
+.time-display,
+.rank {
+  font-size: 1.3rem;
+  margin: 1rem 0;
+  color: #ff4444;
+}
+
+.rank span {
+  color: #ffaa00;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .screen {
+    padding: 1rem;
+  }
+
+  .timer {
+    top: 10px;
+    right: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+  }
+
+  .challenge-container {
+    padding-top: 4rem;
+  }
+
+  .cipher-table {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .sequence {
+    gap: 1rem;
+  }
+
+  .seq-num {
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 1.2rem;
+  }
+}
+

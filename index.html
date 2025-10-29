@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación Crimson - Escape Room</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de inicio -->
+        <div id="intro-screen" class="screen active">
+            <div class="classified-header">
+                <div class="stamp">TOP SECRET</div>
+                <h1 class="glitch" data-text="OPERACIÓN CRIMSON">OPERACIÓN CRIMSON</h1>
+            </div>
+            <div class="story-container">
+                <p class="story-text">
+                    Año 1987. Eres el Agente Crimson, infiltrado en la organización enemiga "La Sombra Roja". 
+                    Has descubierto que planean lanzar un ataque devastador en 60 minutos. 
+                    Tu contacto, el Agente Fantasma, te ha dejado mensajes cifrados con la ubicación del dispositivo de desactivación. 
+                    Debes descifrar cada mensaje usando el código secreto que te proporcionó antes de desaparecer. 
+                    El destino de miles de personas está en tus manos. La misión es clara: descifra los códigos, 
+                    encuentra el dispositivo y desactiva la amenaza antes de que sea demasiado tarde.
+                </p>
+                <button class="btn-primary" onclick="startMission()">INICIAR MISIÓN</button>
+            </div>
+        </div>
+
+        <!-- Pantalla del cifrado -->
+        <div id="cipher-screen" class="screen">
+            <div class="classified-header">
+                <div class="stamp">CONFIDENCIAL</div>
+                <h2>CÓDIGO DE SUSTITUCIÓN - MEMORIZA</h2>
+            </div>
+            <div class="cipher-container">
+                <!-- Added detailed instructions on how to use the cipher table -->
+                <div class="cipher-instructions">
+                    <h3>📋 CÓMO USAR ESTA TABLA:</h3>
+                    <div class="instruction-box">
+                        <p><strong>Para DESCIFRAR un mensaje:</strong></p>
+                        <ol>
+                            <li>Toma cada letra del mensaje cifrado</li>
+                            <li>Búscala en la parte DERECHA de la tabla (después de la flecha →)</li>
+                            <li>La letra ORIGINAL está en la parte IZQUIERDA (antes de la flecha)</li>
+                        </ol>
+                        
+                        <div class="example-box">
+                            <p><strong>📝 EJEMPLO:</strong></p>
+                            <p>Si ves el mensaje cifrado: <span class="cipher-text-inline">DFD</span></p>
+                            <p>1. Busca <strong>D</strong> en la derecha → encuentras <strong>A→D</strong> → la letra original es <strong>A</strong></p>
+                            <p>2. Busca <strong>F</strong> en la derecha → encuentras <strong>C→F</strong> → la letra original es <strong>C</strong></p>
+                            <p>3. Busca <strong>D</strong> en la derecha → encuentras <strong>A→D</strong> → la letra original es <strong>A</strong></p>
+                            <p>Resultado: <span class="success-text">ACA</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="cipher-instruction">El Agente Fantasma usó este cifrado. Cada letra del alfabeto ha sido reemplazada:</p>
+                <div id="cipher-table" class="cipher-table"></div>
+                <p class="cipher-warning">⚠️ Este código desaparecerá cuando continúes. Anótalo o toma una captura de pantalla.</p>
+                <button class="btn-primary" onclick="startChallenges()">CONTINUAR A LAS PRUEBAS</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de desafíos -->
+        <div id="challenge-screen" class="screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="timer" id="timer">60:00</div>
+            
+            <div class="challenge-container">
+                <!-- Desafío 1: Mensaje cifrado -->
+                <div id="challenge-1" class="challenge active">
+                    <h2>DESAFÍO 1: MENSAJE INTERCEPTADO</h2>
+                    <div class="challenge-content">
+                        <div class="document">
+                            <p class="cipher-text">ATRBZ DM BZRZ</p>
+                            <p class="hint">Usa el código de sustitución que memorizaste.</p>
+                        </div>
+                        <input type="text" id="answer-1" placeholder="Ingresa la respuesta descifrada" class="answer-input">
+                        <button class="btn-primary" onclick="checkAnswer(1)">VERIFICAR</button>
+                        <div id="feedback-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <!-- Desafío 2: Pista oculta en imagen -->
+                <div id="challenge-2" class="challenge">
+                    <h2>DESAFÍO 2: DOCUMENTO CLASIFICADO</h2>
+                    <div class="challenge-content">
+                        <p>Has encontrado un documento. Examina cuidadosamente cada detalle...</p>
+                        <div class="document-image" id="secret-document">
+                            <div class="document-content">
+                                <h3>INFORME DE MISIÓN #4729</h3>
+                                <p>Agente: Fantasma</p>
+                                <p>Fecha: 15/03/1987</p>
+                                <p>Estado: COMPLETADO</p>
+                                <div class="hidden-text">CODIGO: DBKORD</div>
+                                <p>Notas: Operación exitosa. Sin bajas.</p>
+                            </div>
+                        </div>
+                        <p class="hint">💡 Pista: Selecciona todo el texto del documento (Ctrl+A o Cmd+A)</p>
+                        <input type="text" id="answer-2" placeholder="¿Qué código encontraste?" class="answer-input">
+                        <button class="btn-primary" onclick="checkAnswer(2)">VERIFICAR</button>
+                        <div id="feedback-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <!-- Desafío 3: Lógica numérica -->
+                <div id="challenge-3" class="challenge">
+                    <h2>DESAFÍO 3: SECUENCIA DE SEGURIDAD</h2>
+                    <div class="challenge-content">
+                        <p>El dispositivo tiene un código de acceso. Descubre el patrón:</p>
+                        <div class="document">
+                            <div class="sequence">
+                                <span class="seq-num">2</span>
+                                <span class="seq-num">5</span>
+                                <span class="seq-num">11</span>
+                                <span class="seq-num">23</span>
+                                <span class="seq-num">?</span>
+                            </div>
+                            <p class="hint">💡 Pista: Cada número se relaciona con el anterior mediante una operación matemática</p>
+                        </div>
+                        <input type="number" id="answer-3" placeholder="¿Qué número sigue?" class="answer-input">
+                        <button class="btn-primary" onclick="checkAnswer(3)">VERIFICAR</button>
+                        <div id="feedback-3" class="feedback"></div>
+                    </div>
+                </div>
+
+                <!-- Desafío 4: Observación -->
+                <div id="challenge-4" class="challenge">
+                    <h2>DESAFÍO 4: SALA DE CONTROL</h2>
+                    <div class="challenge-content">
+                        <p>Estás en la sala de control. Hay 4 interruptores y 4 luces en la habitación contigua (no puedes ver las luces desde aquí). 
+                        Solo puedes entrar UNA vez a verificar. ¿Cómo identificas qué interruptor controla cada luz?</p>
+                        <div class="document">
+                            <p class="hint">💡 Piensa en las propiedades de las bombillas más allá de encendido/apagado...</p>
+                        </div>
+                        <select id="answer-4" class="answer-input">
+                            <option value="">Selecciona tu estrategia</option>
+                            <option value="wrong1">Encender todos y verificar</option>
+                            <option value="wrong2">Encender uno por uno</option>
+                            <option value="correct">Encender dos, apagar uno después de un tiempo, dejar dos apagados</option>
+                            <option value="wrong3">Encender tres interruptores</option>
+                        </select>
+                        <button class="btn-primary" onclick="checkAnswer(4)">VERIFICAR</button>
+                        <div id="feedback-4" class="feedback"></div>
+                    </div>
+                </div>
+
+                <!-- Desafío 5: Navegación y mensaje final cifrado -->
+                <div id="challenge-5" class="challenge">
+                    <h2>DESAFÍO 5: CÓDIGO DE DESACTIVACIÓN</h2>
+                    <div class="challenge-content">
+                        <p>¡Último paso! El código de desactivación está cifrado:</p>
+                        <div class="document">
+                            <p class="cipher-text large">UHBSNQHZ</p>
+                            <p class="hint">Usa nuevamente el código de sustitución original</p>
+                        </div>
+                        <input type="text" id="answer-5" placeholder="Código de desactivación" class="answer-input">
+                        <button class="btn-primary" onclick="checkAnswer(5)">DESACTIVAR</button>
+                        <div id="feedback-5" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de victoria -->
+        <div id="victory-screen" class="screen">
+            <div class="victory-content">
+                <h1 class="glitch" data-text="¡MISIÓN CUMPLIDA!">¡MISIÓN CUMPLIDA!</h1>
+                <div class="document">
+                    <p>Agente Crimson, has desactivado el dispositivo con éxito.</p>
+                    <p>Miles de vidas han sido salvadas gracias a tu ingenio y habilidades de descifrado.</p>
+                    <p class="time-display">Tiempo completado: <span id="final-time"></span></p>
+                    <p class="rank">Rango obtenido: <span id="rank"></span></p>
+                </div>
+                <button class="btn-primary" onclick="location.reload()">NUEVA MISIÓN</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de derrota -->
+        <div id="defeat-screen" class="screen">
+            <div class="defeat-content">
+                <h1 class="glitch-red" data-text="TIEMPO AGOTADO">TIEMPO AGOTADO</h1>
+                <div class="document">
+                    <p>El dispositivo ha sido activado...</p>
+                    <p>La misión ha fallado, Agente Crimson.</p>
+                </div>
+                <button class="btn-primary" onclick="location.reload()">REINTENTAR MISIÓN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
